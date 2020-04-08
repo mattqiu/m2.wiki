@@ -6,7 +6,7 @@ protected function log($msg) {
             $msg = print_r($msg, true);
         }
         $_objectManager = \Magento\Framework\App\ObjectManager::getInstance();
-        $msg = '['.date('Y-m-d H:i:s').']: '.$msg."\n";
+        $msg = '['.date('Y-m-d H:i:s').']: '.$msg.__LINE__.__FILE__."\n";
         $directory = $_objectManager->get('\Magento\Framework\Filesystem\DirectoryList');
         file_put_contents($directory->getPath('log').'/mattqiu.log', $msg, FILE_APPEND);
     }
