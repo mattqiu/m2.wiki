@@ -8,5 +8,5 @@ protected function log($msg) {
         $_objectManager = \Magento\Framework\App\ObjectManager::getInstance();
         $msg = '['.date('Y-m-d H:i:s').']: '.$msg."\n";
         $directory = $_objectManager->get('\Magento\Framework\Filesystem\DirectoryList');
-        file_put_contents($directory->getPath('log').'/Mandrill.log', $msg, FILE_APPEND);
+        file_put_contents($directory->getPath('log').'/mattqiu.log', $msg, FILE_APPEND);
     }
