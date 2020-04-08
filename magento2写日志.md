@@ -10,3 +10,7 @@ protected function log($msg) {
         $directory = $_objectManager->get('\Magento\Framework\Filesystem\DirectoryList');
         file_put_contents($directory->getPath('log').'/mattqiu.log', $msg, FILE_APPEND);
     }
+
+忘记管理员密码
+bin/magento admin:user:create
+
