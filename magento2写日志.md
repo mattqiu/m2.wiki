@@ -14,3 +14,6 @@ protected function log($msg) {
 忘记管理员密码
 bin/magento admin:user:create
 
+sudo bin/magento catalog:image:resize报错：
+libpng warning: Interlace handling should be turned on when using png_read_image
+先执行find . -iname '*.png' -execdir convert {} -interlace none {} \;，然后再resize
