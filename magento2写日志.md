@@ -30,3 +30,6 @@ foreach ($this->getGalleryImagesConfig()->getItems() as $imageConfig) {
                 );
             }
             $imagesItems[] = $imageItem->toArray();
+
+convert: /lib64/libjpeg.so.62: version `LIBJPEG_6.2' not found (required by /usr/lib64/libtiff.so.5)
+yum install libpng libpng-devel libtiff libtiff-devel libjpeg-turbo libjpeg-turbo-devel
