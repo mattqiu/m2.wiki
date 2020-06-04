@@ -1,5 +1,14 @@
 Welcome to the m2 wiki!
 
+获取库存
+<?php $_product = $block->getProduct() ?>
+<?php
+$objectManager = \Magento\Framework\App\ObjectManager::getInstance();
+$StockState = $objectManager->get('\Magento\CatalogInventory\Api\StockStateInterface');
+$remain = $StockState->getStockQty($_product->getId(), $_product->getStore()->getWebsiteId());
+?>
+
+
 写日志
 protected function log($msg) {
         if (is_array($msg) || is_object($msg)) {
