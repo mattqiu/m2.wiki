@@ -87,6 +87,84 @@ app/code/TemplateMonster/Parallax/view/frontend/templates/layers.phtml 三列上
 
 产品widget报错 app/code/TemplateMonster/FeaturedProduct/Block/FeaturedProduct/Widget/Product.php
 
+
+去掉商品详情页图片上面的字 sku改为article no：vendor/magento/module-catalog/view/frontend/layout/catalog_product_view.xml
+
+详情页显示in stock 改为显示产品库存 vendor/magento/module-catalog/view/frontend/templates/product/view/type/default.phtml
+
+详情页价格  vendor/magento/module-catalog/view/base/templates/product/price/amount/default.phtml
+
+Be the first to review this product app/design/frontend/TemplateMonster/theme048/Magento_Review/templates/helper/summary.phtml
+
+
+
+商品列表页左侧调整 vendor/magento/module-catalog/view/frontend/templates/navigation/left.phtml
+
+移除产品列表compare   app/design/frontend/TemplateMonster/theme048/Magento_Catalog/templates/product/compare/sidebar.phtml
+
+移除产品列表wish list  app/design/frontend/TemplateMonster/theme048/Magento_Wishlist/templates/sidebar.phtml
+
+移除产品列表PayPal logo 后台payment methods里面找到PayPal点击config，advance config里面的frontend experience settings的PayPal product logo由now accepting 150 X 60改为no logo
+
+调整列表页中的商品  app/design/frontend/TemplateMonster/theme048/Magento_Catalog/templates/product/list.phtml
+
+设置商品列表产品不显示描述，config，monster，theme options，category page，show description no
+
+产品列表页商品图片跟上下的内边距调整 vendor/magento/module-catalog/view/frontend/templates/product/image_with_borders.phtml
+
+去掉商品列表的product title  app/design/frontend/TemplateMonster/theme048/Magento_Theme/templates/html/title.phtml
+
+商品列表页修改页码样式  app/design/frontend/TemplateMonster/theme048/Magento_Theme/templates/html/pager.phtml
+
+修改商品列表的分类样式 vendor/magento/module-catalog/view/frontend/templates/navigation/left.phtml
+
+m2/vendor/magento/module-catalog/Block/Navigation.php
+
+public function getStoreCategories($cid, $sorted = false, $asCollection = false, $toLoad = true)
+    {
+        return $this->_catalogCategory->getStoreCategories2($cid, $sorted , $asCollection, $toLoad);
+    }
+
+
+
+
+vendor/magento/module-catalog/Helper/Category.php
+
+public function getStoreCategories2($parent, $sorted = false, $asCollection = false, $toLoad = true)
+    {
+        $cacheKey = sprintf('%d-%d-%d-%d', $parent, $sorted, $asCollection, $toLoad);
+        if (isset($this->_storeCategories[$cacheKey])) {
+            return $this->_storeCategories[$cacheKey];
+        }
+
+        /**
+         * Check if parent node of the store still exists
+         */
+        $category = $this->_categoryFactory->create();
+        /* @var $category ModelCategory */
+        if (!$category->checkId($parent)) {
+            if ($asCollection) {
+                return $this->_dataCollectionFactory->create();
+            }
+            return [];
+        }
+
+        $recursionLevel = max(
+            0,
+            (int)$this->scopeConfig->getValue(
+                'catalog/navigation/max_depth',
+                \Magento\Store\Model\ScopeInterface::SCOPE_STORE
+            )
+        );
+        $storeCategories = $category->getCategories($parent, $recursionLevel, $sorted, $asCollection, $toLoad);
+
+        $this->_storeCategories[$cacheKey] = $storeCategories;
+        return $storeCategories;
+    }
+------------------------------------------------------------------------------------------------------------------------
+
+
+
 ------------------------------------------------------------------------------------------------------------------------
 
 toplinks去掉compare
