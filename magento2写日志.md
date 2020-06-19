@@ -8,6 +8,16 @@ $StockState = $objectManager->get('\Magento\CatalogInventory\Api\StockStateInter
 $remain = $StockState->getStockQty($_product->getId(), $_product->getStore()->getWebsiteId());
 ?>
 
+获取产品分类图片
+$categoryId = 111;
+                $_objectManager = \Magento\Framework\App\ObjectManager::getInstance();
+                $category = $_objectManager->create('Magento\Catalog\Model\Category')->load($categoryId);
+              
+                if ($_imgUrl = $category->getImageUrl()) {
+              
+                 $html .= '<img src="' . $_imgUrl . '" />';
+              
+                }
 
 写日志
 protected function log($msg) {
