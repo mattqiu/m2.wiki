@@ -8,6 +8,15 @@ $StockState = $objectManager->get('\Magento\CatalogInventory\Api\StockStateInter
 $remain = $StockState->getStockQty($_product->getId(), $_product->getStore()->getWebsiteId());
 ?>
 
+在搜索页面左侧显示产品分类
+
+vendor/magento/module-catalog-search/view/frontend/layout/catalogsearch_result_index.xml加上
+
+<block class="Magento\Catalog\Block\Navigation" name="catalog.leftnav" before="-" template="Magento_Catalog::navigation/left.phtml"/>
+
+
+产品页面的分类加载的是vendor/magento/module-catalog/view/frontend/layout/catalog_category_view_type_default.xml复制过来即可
+
 获取产品分类图片
 $categoryId = 111;
                 $_objectManager = \Magento\Framework\App\ObjectManager::getInstance();
