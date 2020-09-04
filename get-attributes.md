@@ -24,6 +24,41 @@
 
 
 
+    $objectManager = \Magento\Framework\App\ObjectManager::getInstance(); 
+    $product_id = $product->getData('entity_id');
+    $attributeSetId = 50;//your_attributeSetId
+       $attributeSet = $objectManager->create('Magento\Eav\Api\AttributeSetRepositoryInterface');
+       $attributeSetRepository = $attributeSet->get($attributeSetId);
+       //$attribute_set_name = $attributeSetRepository->getAttributeSetName(); 
+       $attributeGroupCollection = $objectManager->get ( 'Magento\Eav\Model\Entity\Attribute\Group' )->getCollection ();
+       //$attributeGroupCollection->addFieldToFilter ( 'attribute_group_name', 'Camera Features'); 
+       $attributeGroupCollection->addFieldToFilter ( 'attribute_set_id', $attributeSetId );
+       $attributeGroupId = '';
+       foreach ( $attributeGroupCollection as $attributeGroup ) {
+           print_r(get_class_methods($attributeGroup));
+        echo $attributeGroupId = $attributeGroup->getId ();
+        echo $attributeGroupId = $attributeGroup->getAttributeGroupName ();
+           //break;
+       }
+       $attributeCollection = $objectManager->get ( 'Magento\Eav\Model\Entity\Attribute' )->getCollection ();
+       $attributeCollection->setAttributeSetFilter ( $attributeSetId );
+       $attributeCollection->setAttributeGroupFilter ( $attributeGroupId );
+   
+       echo "<pre>";
+       print_r($attributeCollection->getData());
+   
+    exit;
+
+
+
+
+
+
+
+
+
+
+
 
 
 
