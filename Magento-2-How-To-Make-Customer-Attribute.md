@@ -167,3 +167,142 @@ After Magento perform several updates the old article code does not work anymore
 
 I hope this information will help you to create custom attributes without any issues. In case you still have troubles please post it in comments section and I will try to help you.
 
+
+
+
+
+
+
+
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+/**
+ * @author		Sashas
+ * @category    Sashas
+ * @package     Sashas_CustomerAttribute
+ * @copyright   Copyright (c) 2015 Sashas IT Support Inc. (http://www.extensions.sashas.org) 
+ */
+-->
+<config  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Module/etc/module.xsd">
+   <module name="TemplateMonster_CustomerAttribute"  setup_version="1.0.0">
+        <sequence>           
+            <module name="Magento_Customer"/>  
+        </sequence>   
+   </module>
+</config> 
+
+
+
+
+<?php
+/**
+ * @author		Sashas
+ * @category    Sashas
+ * @package     Sashas_CustomerAttribute
+ * @copyright   Copyright (c) 2015 Sashas IT Support Inc. (http://www.extensions.sashas.org) 
+ */
+
+namespace TemplateMonster\CustomerAttribute\Setup;
+
+
+use Magento\Customer\Setup\CustomerSetupFactory;
+use Magento\Customer\Model\Customer;
+use Magento\Eav\Model\Entity\Attribute\Set as AttributeSet;
+use Magento\Eav\Model\Entity\Attribute\SetFactory as AttributeSetFactory;
+use Magento\Framework\Setup\InstallDataInterface;
+use Magento\Framework\Setup\ModuleContextInterface;
+use Magento\Framework\Setup\ModuleDataSetupInterface;
+
+ 
+
+/**
+ * @codeCoverageIgnore
+ */
+class InstallData implements InstallDataInterface
+{
+    
+    /**
+     * @var CustomerSetupFactory
+     */
+    protected $customerSetupFactory;
+    
+    /**
+     * @var AttributeSetFactory
+     */
+    private $attributeSetFactory;
+    
+    /**
+     * @param CustomerSetupFactory $customerSetupFactory
+     * @param AttributeSetFactory $attributeSetFactory
+     */
+    public function __construct(
+        CustomerSetupFactory $customerSetupFactory,
+        AttributeSetFactory $attributeSetFactory
+    ) {
+        $this->customerSetupFactory = $customerSetupFactory;
+        $this->attributeSetFactory = $attributeSetFactory;
+    }
+ 
+    
+    /**
+     * {@inheritdoc}
+     */
+    public function install(ModuleDataSetupInterface $setup, ModuleContextInterface $context)
+    {
+        
+        /** @var CustomerSetup $customerSetup */
+        $customerSetup = $this->customerSetupFactory->create(['setup' => $setup]);
+        
+        $customerEntity = $customerSetup->getEavConfig()->getEntityType('customer');
+        $attributeSetId = $customerEntity->getDefaultAttributeSetId();
+        
+        /** @var $attributeSet AttributeSet */
+        $attributeSet = $this->attributeSetFactory->create();
+        $attributeGroupId = $attributeSet->getDefaultGroupId($attributeSetId);
+        
+        $customerSetup->addAttribute(Customer::ENTITY, 'allow_purchase_order ', [
+            'type' => 'int',
+            'label' => 'Allow purchase order',
+            'input' => 'boolean',
+            'default' => 0,
+            'source' => 'Magento\Eav\Model\Entity\Attribute\Source\Boolean',
+            'required' => false,
+            'visible' => true,
+            'user_defined' => true,
+            'sort_order' => 1000,
+            'position' => 1000,
+            'system' => 0,
+        ]);
+        
+        $attribute = $customerSetup->getEavConfig()->getAttribute(Customer::ENTITY, 'allow_purchase_order')
+        ->addData([
+            'attribute_set_id' => $attributeSetId,
+            'attribute_group_id' => $attributeGroupId,
+            'used_in_forms' => ['adminhtml_customer'],
+        ]);
+        
+        $attribute->save();
+          
+      
+    }
+}
+
+
+
+/Users/instar/1.Work/m2/app/code/TemplateMonster/CustomerAttribute/registration.php
+<?php
+/**
+ * @author     Sashas IT Support <support@sashas.org>
+ * @copyright  2017  Sashas IT Support Inc. (http://www.extensions.sashas.org)
+ * @license     http://opensource.org/licenses/GPL-3.0  GNU General Public License, version 3 (GPL-3.0)
+ */
+
+\Magento\Framework\Component\ComponentRegistrar::register(
+    \Magento\Framework\Component\ComponentRegistrar::MODULE,
+    'TemplateMonster_CustomerAttribute',
+    __DIR__
+);
+
+
+
+
