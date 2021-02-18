@@ -1,0 +1,8 @@
+SELECT * FROM `magento2`.`eav_attribute` WHERE CAST(`magento2`.`eav_attribute`.`attribute_code` AS CHAR CHARACTER SET utf8) COLLATE utf8_general_ci LIKE '%links_exist%' OR CAST(`magento2`.`eav_attribute`.`attribute_model` AS CHAR CHARACTER SET utf8) COLLATE utf8_general_ci LIKE '%links_exist%' OR CAST(`magento2`.`eav_attribute`.`backend_model` AS CHAR CHARACTER SET utf8) COLLATE utf8_general_ci LIKE '%links_exist%' OR CAST(`magento2`.`eav_attribute`.`backend_type` AS CHAR CHARACTER SET utf8) COLLATE utf8_general_ci LIKE '%links_exist%' OR CAST(`magento2`.`eav_attribute`.`backend_table` AS CHAR CHARACTER SET utf8) COLLATE utf8_general_ci LIKE '%links_exist%' OR CAST(`magento2`.`eav_attribute`.`frontend_model` AS CHAR CHARACTER SET utf8) COLLATE utf8_general_ci LIKE '%links_exist%' OR CAST(`magento2`.`eav_attribute`.`frontend_input` AS CHAR CHARACTER SET utf8) COLLATE utf8_general_ci LIKE '%links_exist%' OR CAST(`magento2`.`eav_attribute`.`frontend_label` AS CHAR CHARACTER SET utf8) COLLATE utf8_general_ci LIKE '%links_exist%' OR CAST(`magento2`.`eav_attribute`.`frontend_class` AS CHAR CHARACTER SET utf8) COLLATE utf8_general_ci LIKE '%links_exist%' OR CAST(`magento2`.`eav_attribute`.`source_model` AS CHAR CHARACTER SET utf8) COLLATE utf8_general_ci LIKE '%links_exist%' OR CAST(`magento2`.`eav_attribute`.`default_value` AS CHAR CHARACTER SET utf8) COLLATE utf8_general_ci LIKE '%links_exist%' OR CAST(`magento2`.`eav_attribute`.`note` AS CHAR CHARACTER SET utf8) COLLATE utf8_general_ci LIKE '%links_exist%'
+
+
+
+UPDATE catalog_product_entity_int SET value=null WHERE attribute_id="510" AND entity_id="2327";
+
+
+select * from catalog_product_entity_int  WHERE attribute_id="510" AND entity_id="2327";
