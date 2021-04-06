@@ -23,3 +23,7 @@ sudo ln -s /usr/local/bin/glibtoolize /usr/local/bin/libtoolize
  1033  sudo ln -s /usr/local/bin/glibtoolize /usr/local/bin/libtoolize
  1034  sudo sh autogen.sh
  1035  sh configure
+
+sh autogen.sh
+sh configure
+make
