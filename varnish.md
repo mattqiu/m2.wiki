@@ -7,6 +7,7 @@ sudo /usr/local/nginx/sbin/nginx -s stop
 sudo varnishlog
 sudo  varnishncsa 
  curl -I -v --location-trusted 'http://192.168.2.52'
+systemctl status varnish
 
 
 
