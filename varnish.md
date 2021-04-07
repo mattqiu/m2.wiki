@@ -1,3 +1,18 @@
+sudo netstat -nlpt
+/usr/local/bin/varnishhist
+sudo killall varnishd
+sudo vi /etc/varnish/default.vcl 
+sudo /usr/local/nginx/sbin/nginx -c /usr/local/nginx/conf/nginx.conf
+sudo /usr/local/nginx/sbin/nginx -s stop
+sudo varnishlog
+sudo  varnishncsa 
+
+
+
+
+
+
+
 brew install \
     autoconf \
     automake \
