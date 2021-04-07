@@ -9,7 +9,7 @@ sudo  varnishncsa
  curl -I -v --location-trusted 'http://192.168.2.52'
 systemctl status varnish
 
-
+sudo systemctl edit --full varnish.service
 
 
 
