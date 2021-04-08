@@ -11,14 +11,35 @@ systemctl status varnish
 
 sudo systemctl edit --full varnish.service
 
-
-systemctl status varnish 
+ssh root@m2.instar.de -p 45454
+killall nginx                                                                                                                                                              
+ killall varnishd   
+systemctl status varnish
+systemctl start varnish 
 varnishd -d -f /etc/varnish/default.vcl    
 
    CGroup: /system.slice/varnish.service
            ├─16037 /usr/sbin/varnishd -j unix,user=vcache -F -a :6081 -T localhost:6082 -f /etc/varnish/default.vcl -S /etc/varnish/secret -s malloc,256m
            └─16068 /usr/sbin/varnishd -j unix,user=vcache -F -a :6081 -T localhost:6082 -f /etc/varnish/default.vcl -S /etc/varnish/secret -s malloc,256m
 
+    location / {
+        proxy_pass http://127.0.0.1:8080;
+        proxy_set_header Host $http_host;
+        proxy_set_header X-Forwarded-Host $http_host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto https;
+        proxy_set_header X-Forwarded-Port 443;
+}
+
+
+tail -f /var/log/nginx/*
+
+
+ 3425  cat  /etc/nginx/conf.d/default.conf
+ 3426  cat /etc/varnish/default.vcl
+ 3427  systemctl edit --full varnish.service
+ 3428  cat nginx.conf.sample
 
 
 
