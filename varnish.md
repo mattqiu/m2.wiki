@@ -12,6 +12,14 @@ systemctl status varnish
 sudo systemctl edit --full varnish.service
 
 
+systemctl status varnish 
+varnishd -d -f /etc/varnish/default.vcl    
+
+   CGroup: /system.slice/varnish.service
+           ├─16037 /usr/sbin/varnishd -j unix,user=vcache -F -a :6081 -T localhost:6082 -f /etc/varnish/default.vcl -S /etc/varnish/secret -s malloc,256m
+           └─16068 /usr/sbin/varnishd -j unix,user=vcache -F -a :6081 -T localhost:6082 -f /etc/varnish/default.vcl -S /etc/varnish/secret -s malloc,256m
+
+
 
 
 
