@@ -9,6 +9,13 @@ sudo  varnishncsa
  curl -I -v --location-trusted 'http://192.168.2.52'
 systemctl status varnish
 
+Use composer self-update --rollback to return to version 2.0.12
+
+select * from core_config_data where path like '%hsts%';
+select * from core_config_data where path like '%insecure%';
+update core_config_data set value=1 where config_id=2993;
+update core_config_data set value=1 where config_id=2994;
+
  systemctl edit --full varnish.service
 
 ssh root@m2.instar.de -p 45454
