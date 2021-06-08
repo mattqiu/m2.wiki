@@ -1,3 +1,6 @@
+https://www.rohanhapani.com/create-eav-module-in-magento-2/
+
+
 查找articel number方法
 先在eav_attribute表中查找article number对应的attribute_id,在catalog_product_entity_text中查找产品ID，在catalog_product_entity_varchar中查找attribute_id和entity_id对应的value
 
