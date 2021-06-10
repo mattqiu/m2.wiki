@@ -1,6 +1,13 @@
 https://www.rohanhapani.com/create-eav-module-in-magento-2/
 
 
+How to Change 'Order Increment ID' in Magento 2
+
+1. Open MySQL database of your Magento 2 store with the help of phpMyAdmin.
+2. Find the 'sequence_order_1' table . Note, that this table is located in the database itself, not in the 'information_schema'.
+3. Hit the 'Operations' tab and edit the necessary 'increment_id' number under it.
+
+
 查找articel number方法
 先在eav_attribute表中查找article number对应的attribute_id,在catalog_product_entity_text中查找产品ID，在catalog_product_entity_varchar中查找attribute_id和entity_id对应的value
 
