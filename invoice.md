@@ -8,3 +8,10 @@
  1017  ./configure
  1018  make
  1019  make install
+MacOS (Catalina)：显示Read-only file system:mount -uw /
+sudo cp /usr/local/php5/php.d/50-extension-redis.ini /usr/local/php5/php.d/50-extension-psr.ini
+extension=/usr/local/php5/lib/php/extensions/no-debug-non-zts-20180731/psr.so
+sudo  mv  /usr/lib/php/extensions/no-debug-non-zts-20180731/psr.so /usr/local/php5/lib/php/extensions/no-debug-non-zts-20180731/
+
+
+
