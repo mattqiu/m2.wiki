@@ -13,5 +13,29 @@ sudo cp /usr/local/php5/php.d/50-extension-redis.ini /usr/local/php5/php.d/50-ex
 extension=/usr/local/php5/lib/php/extensions/no-debug-non-zts-20180731/psr.so
 sudo  mv  /usr/lib/php/extensions/no-debug-non-zts-20180731/psr.so /usr/local/php5/lib/php/extensions/no-debug-non-zts-20180731/
 
+wget https://sourceforge.net/projects/re2c/files/0.16/re2c-0.16.tar.gz
+tar zxf re2c-0.16.tar.gz
+cd re2c-0.16
+./configure
+make && make install
 
+ 1195  wget https://github.com/phalcon/cphalcon/archive/refs/tags/v4.1.2.tar.gz
+ 1196  ls
+ 1197  tar xzvf v4.1.2.tar.gz
+ 1198  ls
+ 1199  cd cphalcon-4.1.2/build
+ 1200  sudo ./install
 
+instar@INSTARs-Mac-mini-3 build % ls /usr/lib/php/extensions/no-debug-non-zts-20180731/
+opcache.so	phalcon.so	xdebug.so	zip.so
+instar@INSTARs-Mac-mini-3 build % php -i | grep extension
+Additional .ini files parsed => /usr/local/php5/php.d/10-extension_dir.ini,
+/usr/local/php5/php.d/20-extension-opcache.ini,
+
+ 1209  sudo /usr/local/php5-7.3.8-20190811-205217/sbin/php-fpm
+ 1210  ls /usr/local/php5/lib/php/extensions/no-debug-non-zts-20180731/phalcon.so
+ 1211  sudo cp /usr/lib/php/extensions/no-debug-non-zts-20180731/phalcon.so /usr/local/php5/lib/php/extensions/no-debug-non-zts-20180731/
+ 1212  sudo /usr/local/php5-7.3.8-20190811-205217/sbin/php-fpm
+ 1213  sudo killall php-fpm
+ 1214  sudo /usr/local/php5-7.3.8-20190811-205217/sbin/php-fpm
+ 1215  sudo chmod -R 777 /var/run/php-fpm.sock
