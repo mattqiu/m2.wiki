@@ -39,3 +39,8 @@ Additional .ini files parsed => /usr/local/php5/php.d/10-extension_dir.ini,
  1213  sudo killall php-fpm
  1214  sudo /usr/local/php5-7.3.8-20190811-205217/sbin/php-fpm
  1215  sudo chmod -R 777 /var/run/php-fpm.sock
+
+
+
+sudo ./configure --prefix=/usr/local/php56 --with-mysql --with-gd --enable-gd-native-ttf --enable-gd-jis-conv --with-freetype-dir=/usr/local/Cellar/freetype/2.9.1 --with-jpeg-dir=/usr/local/Cellar/libjpeg --with-png-dir=/usr/local/Cellar/libpng --with-libxml-dir=/usr/local/Cellar/libxml2 --with-zlib-dir=/usr/local/Cellar/zlib/1.2.11 --with-iconv=/usr/local/Cellar/libiconv/1.15 --enable-xml --enable-mbstring --enable-sockets --enable-simplexml --enable-soap --enable-mbstring=all --enable-sockets --enable-bcmath --enable-pdo --with-curl=/usr/local/Cellar/curl --with-config-file-path=/usr/local/php5.6/etc --with-mhash --enable-cli --enable-fpm --with-pdo-mysql
+ 
