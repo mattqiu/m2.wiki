@@ -42,5 +42,14 @@ Additional .ini files parsed => /usr/local/php5/php.d/10-extension_dir.ini,
 
 
 
+2007  sudo wget -c http://cn2.php.net/distributions/php-5.6.40.tar.gz
+ 2008  tar xzvf php-5.6.40.tar.gz 
+ 2009  ll
+ 2010  ls
+ 2011  tar xzvf php-5.6.40.tar.gz 
+ 2012  sudo tar xzvf php-5.6.40.tar.gz 
+ 2013  cd php-5.6.40/
+ 2020  ln -s /usr/include/x86_64-linux-gnu/curl/ /usr/include/   Please reinstall the libcurl distribution
 sudo ./configure --prefix=/usr/local/php56 --with-mysql --with-gd --enable-gd-native-ttf --enable-gd-jis-conv --with-freetype-dir=/usr/local/Cellar/freetype/2.9.1 --with-jpeg-dir=/usr/local/Cellar/libjpeg --with-png-dir=/usr/local/Cellar/libpng --with-libxml-dir=/usr/local/Cellar/libxml2 --with-zlib-dir=/usr/local/Cellar/zlib/1.2.11 --with-iconv=/usr/local/Cellar/libiconv/1.15 --enable-xml --enable-mbstring --enable-sockets --enable-simplexml --enable-soap --enable-mbstring=all --enable-sockets --enable-bcmath --enable-pdo --with-curl=/usr/local/Cellar/curl --with-config-file-path=/usr/local/php5.6/etc --with-mhash --enable-cli --enable-fpm --with-pdo-mysql
+
  
