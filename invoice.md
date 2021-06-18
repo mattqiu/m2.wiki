@@ -50,6 +50,37 @@ Additional .ini files parsed => /usr/local/php5/php.d/10-extension_dir.ini,
  2012  sudo tar xzvf php-5.6.40.tar.gz 
  2013  cd php-5.6.40/
  2020  ln -s /usr/include/x86_64-linux-gnu/curl/ /usr/include/   Please reinstall the libcurl distribution
-sudo ./configure --prefix=/usr/local/php56 --with-mysql --with-gd --enable-gd-native-ttf --enable-gd-jis-conv --with-freetype-dir=/usr/local/Cellar/freetype/2.9.1 --with-jpeg-dir=/usr/local/Cellar/libjpeg --with-png-dir=/usr/local/Cellar/libpng --with-libxml-dir=/usr/local/Cellar/libxml2 --with-zlib-dir=/usr/local/Cellar/zlib/1.2.11 --with-iconv=/usr/local/Cellar/libiconv/1.15 --enable-xml --enable-mbstring --enable-sockets --enable-simplexml --enable-soap --enable-mbstring=all --enable-sockets --enable-bcmath --enable-pdo --with-curl=/usr/local/Cellar/curl --with-config-file-path=/usr/local/php5.6/etc --with-mhash --enable-cli --enable-fpm --with-pdo-mysql
+sudo ./configure --prefix=/usr/local/php56 --with-mysql --with-gd --enable-gd-native-ttf --enable-gd-jis-conv --with-freetype-dir=/usr/local/Cellar/freetype/2.9.1 --with-jpeg-dir=/usr/local/Cellar/libjpeg --with-png-dir=/usr/local/Cellar/libpng --with-libxml-dir=/usr/local/Cellar/libxml2 --with-zlib-dir=/usr/local/Cellar/zlib/1.2.11 --with-iconv=/usr/local/libiconv1.14 --enable-xml --enable-mbstring --enable-sockets --enable-simplexml --enable-soap --enable-mbstring=all --enable-sockets --enable-bcmath --enable-pdo --with-curl=/usr/local/Cellar/curl --with-config-file-path=/usr/local/php5.6/etc --with-mhash --enable-cli --enable-fpm --with-pdo-mysql
+make
+make install
+Installing shared extensions:     /usr/local/php56/lib/php/extensions/no-debug-non-zts-20131226/
+Installing PHP CLI binary:        /usr/local/php56/bin/
+Installing PHP CLI man page:      /usr/local/php56/php/man/man1/
+Installing PHP FPM binary:        /usr/local/php56/sbin/
+Installing PHP FPM config:        /usr/local/php56/etc/
+Installing PHP FPM man page:      /usr/local/php56/php/man/man8/
+Installing PHP FPM status page:   /usr/local/php56/php/php/fpm/
+Installing PHP CGI binary:        /usr/local/php56/bin/
+Installing PHP CGI man page:      /usr/local/php56/php/man/man1/
+Installing build environment:     /usr/local/php56/lib/php/build/
+Installing header files:           /usr/local/php56/include/php/
+Installing helper programs:       /usr/local/php56/bin/
+  program: phpize
+  program: php-config
+Installing man pages:             /usr/local/php56/php/man/man1/
+  page: phpize.1
+  page: php-config.1
+Installing PEAR environment:      /usr/local/php56/lib/php/
+[PEAR] Archive_Tar    - installed: 1.4.4
+[PEAR] Console_Getopt - installed: 1.4.1
+[PEAR] Structures_Graph- installed: 1.1.1
+[PEAR] XML_Util       - installed: 1.4.3
+[PEAR] PEAR           - installed: 1.10.7
+Wrote PEAR system config file at: /usr/local/php56/etc/pear.conf
+You may want to add: /usr/local/php56/lib/php to your php.ini include_path
+/usr/local/php56/php-5.6.40/build/shtool install -c ext/phar/phar.phar /usr/local/php56/bin
+ln -s -f phar.phar /usr/local/php56/bin/phar
+Installing PDO headers:           /usr/local/php56/include/php/ext/pdo/
+
 
  
