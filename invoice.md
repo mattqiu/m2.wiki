@@ -83,4 +83,5 @@ ln -s -f phar.phar /usr/local/php56/bin/phar
 Installing PDO headers:           /usr/local/php56/include/php/ext/pdo/
 
 
- 
+ parallels@debian-gnu-linux-vm:/usr/local/php56$ sudo cp /usr/local/php56/etc/php-fpm.conf.default /usr/local/php56/etc/php-fpm.conf
+parallels@debian-gnu-linux-vm:/usr/local/php56$ sudo sbin/php-fpm 
