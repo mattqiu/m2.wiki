@@ -85,3 +85,28 @@ Installing PDO headers:           /usr/local/php56/include/php/ext/pdo/
 
  parallels@debian-gnu-linux-vm:/usr/local/php56$ sudo cp /usr/local/php56/etc/php-fpm.conf.default /usr/local/php56/etc/php-fpm.conf
 parallels@debian-gnu-linux-vm:/usr/local/php56$ sudo sbin/php-fpm 
+
+
+ 2049  sudo apt update
+ 2050  sudo apt install apache2
+ 2051  sudo ufw status
+ 2052  sudo systemctl status apache2
+sudo systemctl restart apache2
+如果您只是在更改配置，Apache经常可以重新加载而无需断开连接。 为此，请使用以下命令：
+sudo systemctl reload apache2
+sudo apache2ctl configtest
+sudo vi /etc/apache2/sites-available/
+
+
+<Directory /usr/local/www/invocie>
+    Options Indexes FollowSymLinks MultiViews
+    Order allow,deny
+    allow from all
+    DirectoryIndex index.html index.php
+    AllowOverride All
+    options FollowSymLinks
+   Order deny,allow
+        Require all granted
+        Allow from all
+  </Directory>
+
