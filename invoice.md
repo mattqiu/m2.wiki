@@ -110,3 +110,5 @@ sudo vi /etc/apache2/sites-available/
         Allow from all
   </Directory>
 
+sudo dscl . create /Groups/www-data 
+sudo dscl . create /Users/www-data 
