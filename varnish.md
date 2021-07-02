@@ -972,3 +972,9 @@ gzip_vary on;
 location ~* (\.php$|\.phtml$|\.htaccess$|\.git) {
     deny all;
 }
+
+
+remove varnish 404 error: Page not found.need remove try_files $uri $uri/ /index.php$is_args$args; in nginx.conf,and open it in nginx.conf.sample
+location / {
+    try_files $uri $uri/ /index.php$is_args$args;
+}
