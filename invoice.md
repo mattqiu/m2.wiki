@@ -112,3 +112,10 @@ sudo vi /etc/apache2/sites-available/
 
 sudo dscl . create /Groups/www-data 
 sudo dscl . create /Users/www-data 
+
+
+
+systemctl status cron.service 
+root@internal-dev ~ # grep -r '/var/www/tengelmann/tengelmanncron/order/run.php' /etc/
+/etc/cron.d/custom:* * * * * root /usr/bin/php /var/www/tengelmann/tengelmanncron/order/run.php >/dev/null 2>&1
+root@internal-dev ~ # cat /etc/cron.d/custom
